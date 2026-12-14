@@ -3,9 +3,9 @@ layout: layouts/base.njk
 permalink: "/{{ page.fileSlug }}/"
 ---
 
-<article class="prose prose md:prose-xl">
+<article class="post">
     <h1>{{ title }}</h1>
-    <div style="font-size: .9rem; margin-top: -2.3rem;">
+    <div class="post-meta">
         <time datetime="{{ published_at | htmlDateString }}">{{ published_at | readableDate }}</time> <span>·</span> <span>Reading time: {{ content | readingTime }}</span>
     </div>
     {{ content | safe }}

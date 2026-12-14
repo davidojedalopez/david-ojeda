@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('_site', { recursive: true, force: true })\"",
-    "dev": "node scripts/site.js --dev",
-    "build": "node scripts/site.js",
+    "dev": "node --run clean && eleventy --serve --watch --incremental",
+    "build": "node --run clean && eleventy",
     "debug": "DEBUG=* eleventy",
     "test": "node --test"
   },
@@ -29,14 +29,6 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
-    "@tailwindcss/cli": "^4.3.5",
-    "@tailwindcss/typography": "^0.5.20",
-    "js-yaml": "^5.6.0",
-    "tailwindcss": "^4.3.5"
-  },
-  "overrides": {
-    "@tailwindcss/typography": {
-      "postcss-selector-parser": "^6.1.5"
-    }
+    "js-yaml": "^5.6.0"
   }
 }

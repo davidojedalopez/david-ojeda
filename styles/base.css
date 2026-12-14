@@ -1,0 +1,151 @@
+@font-face {
+  font-family: Rubik;
+  font-display: swap;
+  src: url("/fonts/rubik-v14-latin-regular.woff2") format("woff2"),
+       url("/fonts/rubik-v14-latin-regular.woff") format("woff");
+}
+
+:root {
+  --accent: oklch(50.8% .118 165.612);
+  --ink: oklch(21% .034 264.665);
+  --body: oklch(37.3% .034 259.733);
+  --bullet: oklch(87.2% .01 258.338);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main {
+  margin: 1rem;
+  font-family: Rubik, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  line-height: 1.5;
+}
+
+header a {
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: calc(2 / 1.5);
+  text-underline-offset: .25rem;
+}
+
+.site-title {
+  font-size: 3.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+a { text-decoration: none; }
+main a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  header a:hover { text-decoration: underline wavy var(--accent) 2px; }
+  main a:hover { text-decoration: underline wavy 1px; }
+}
+
+/* Reading column and vertical rhythm */
+main {
+  max-width: 65ch;
+  color: var(--body);
+  line-height: 1.75;
+  --paragraph: 1.25em;
+  --indent: 1.625em;
+  --item-gap: .5em;
+  --item-padding: .375em;
+  --nested-gap: .75em;
+}
+
+h1, h2, h3, h4, strong { color: var(--ink); }
+strong { font-weight: 600; }
+a strong { color: inherit; }
+h1 {
+  margin-block: 0 .888889em;
+  font-size: 2.25em;
+  font-weight: 800;
+  line-height: 1.11111;
+}
+h2 {
+  margin-block: 2em 1em;
+  font-size: 1.5em;
+  line-height: 1.33333;
+}
+h3 {
+  margin-block: 1.6em .6em;
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+h4 {
+  margin-block: 1.5em .5em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+p, ul, ol { margin-block: var(--paragraph); }
+ul, ol { padding-inline-start: var(--indent); }
+ul { list-style: disc; }
+ul > li::marker { color: var(--bullet); }
+li {
+  margin-block: var(--item-gap);
+  padding-inline-start: var(--item-padding);
+}
+li > p:not(:last-child) { margin-bottom: var(--nested-gap); }
+li > :is(ul, ol) { margin-block: var(--nested-gap); }
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 2em;
+}
+:is(h2, h3, h4) + *, :is(main, .book, .post, .book-list) > :first-child { margin-top: 0; }
+:is(main, .book, .post, .book-list) > :last-child { margin-bottom: 0; }
+
+/* The book index uses the larger scale even on narrow screens. */
+.book-list {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  --indent: 1.6em;
+  --item-gap: .6em;
+  --item-padding: .4em;
+}
+.book-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+}
+.byline { font-size: .875rem; line-height: calc(1.25 / .875); }
+.post-meta { font-size: .9rem; margin-top: -2.3rem; }
+.permalink { color: color-mix(in oklab, var(--accent) 50%, transparent); }
+.note, .note a { color: color-mix(in oklab, var(--accent) 90%, transparent); }
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 48rem) {
+  main {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    --paragraph: 1.2em;
+    --indent: 1.6em;
+    --item-gap: .6em;
+    --item-padding: .4em;
+    --nested-gap: .8em;
+  }
+  .book-list > ul:only-child { margin-block: var(--paragraph); }
+  h1 { margin-bottom: .857143em; font-size: 2.8em; line-height: 1; }
+  h2 { margin-block: 1.55556em .888889em; font-size: 1.8em; line-height: 1.11111; }
+  h3 { margin-bottom: .666667em; font-size: 1.5em; line-height: 1.33333; }
+  h4 { margin-block: 1.8em .6em; line-height: 1.6; }
+}

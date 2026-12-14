@@ -25,7 +25,7 @@ module.exports = function (eleventyConfig) {
   // Filter source file names using a glob
 
   eleventyConfig.addPassthroughCopy("img");
-  eleventyConfig.addPassthroughCopy("css");
+  eleventyConfig.addPassthroughCopy({ "styles/base.css": "base.css" });
   eleventyConfig.addPassthroughCopy("fonts");
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("humans.txt");

@@ -3,12 +3,12 @@ layout: layouts/base.njk
 permalink: "/{{ page.fileSlug }}/"
 ---
 
-<article class="prose prose md:prose-xl prose-a:no-underline prose-a:text-emerald-700/50">
+<article class="book">
     <h1>{{ title }}</h1>
-    <div class="text-sm">
+    <div class="byline">
         <span>by {{ author }}</span>
         <span>•</span> 
-        </span> Read on <time datetime="{{ read_at | htmlDateString }}">{{ read_at | readableDate }}</time>
+        Read on <time datetime="{{ read_at | htmlDateString }}">{{ read_at | readableDate }}</time>
     </div>
 
     <p>Text in black are quotes; text in green are my notes. I sometimes write in Spanish.</p>
@@ -16,15 +16,15 @@ permalink: "/{{ page.fileSlug }}/"
     <ul>
       {% for quote in quotes %}
         <li id="quote-{{ loop.index }}">
-            <p>{{ quote.raw }} <a href="#quote-{{ loop.index }}" class="no-underline prose:text-emerald-700/10">#</a></p>   
+            <p>{{ quote.raw }} <a href="#quote-{{ loop.index }}" class="permalink">#</a></p>
 
             {% if (quote.links | length) or (quote.comments | length) %}
                 <ul>
                     {% for comment in quote.comments %}
-                        <li class="text-emerald-700/90">{{ comment }}</li>
+                        <li class="note">{{ comment }}</li>
                     {% endfor %}
                     {% for link in quote.links %}
-                        <li class="prose-a:text-emerald-700/90">
+                        <li class="note">
                             <a href="{{ link.url }}">{{ link.text }} #</a>
                         </li>
                     {% endfor %}

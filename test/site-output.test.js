@@ -32,12 +32,11 @@ test("the production build includes the complete posts feed", () => {
     path.join(projectRoot, "_site", "base.css"),
     "utf8"
   );
-  assert.match(stylesheet, /\.text-6xl/);
-  assert.match(stylesheet, /\.prose/);
-  assert.match(stylesheet, /\.decoration-emerald-700/);
-  assert.match(stylesheet, /\.md\\:prose-xl/);
-  assert.match(stylesheet, /\.prose-a\\:hover\\:underline/);
-  assert.doesNotMatch(stylesheet, /\.hover\\:prose-a\\:underline:hover/);
+  assert.match(stylesheet, /@font-face/);
+  assert.match(stylesheet, /@media/);
+  assert.equal(stylesheet, fs.readFileSync(path.join(projectRoot, "styles/base.css"), "utf8"));
+  const home = fs.readFileSync(path.join(projectRoot, "_site/index.html"), "utf8");
+  assert.match(home, /rel="stylesheet" href="\/base.css"/);
 
   for (const output of [
     "index.html",

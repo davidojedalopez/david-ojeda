@@ -6,12 +6,12 @@ permalink: books/
 
 <h1>Books</h1>
 
-<article class="prose prose-xl">
-  <ul class="list-outside">
+<article class="book-list">
+  <ul>
     {% for book in collections.books | sort(attribute='data.read_at') | reverse %}
       <li>
-        <a href="{{ book.url | url }}" class="flex flex-col items-baseline">
-          <span>{{ book.data.title }}</span> <span class="text-sm">by {{ book.data.author }}</span>
+        <a href="{{ book.url | url }}">
+          <span>{{ book.data.title }}</span> <span class="byline">by {{ book.data.author }}</span>
         </a>
       </li>
     {% endfor %}

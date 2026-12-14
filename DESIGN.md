@@ -111,7 +111,7 @@ The palette is monochrome editorial text on a white canvas, with green reserved 
 
 Use a single-column reading layout anchored to the left. The page uses the `page-gutter` token at the viewport edge, `stack` for related vertical groups, and `section-gap` to separate the header from the main reading flow.
 
-The desktop body scale is intentionally spacious. Preserve Tailwind Typography's smaller default on narrow screens and its larger prose treatment from the medium breakpoint upward. Avoid dashboard grids, centered marketing sections, or full-bleed panels unless the product direction changes.
+The desktop body scale is intentionally spacious. Preserve the smaller default on narrow screens and its larger prose treatment from the medium breakpoint upward. Avoid dashboard grids, centered marketing sections, or full-bleed panels unless the product direction changes.
 
 ## Elevation & Depth
 

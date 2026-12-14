@@ -1,56 +1,13 @@
-const { DateTime, Settings } = require("luxon");
-const fs = require("fs");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
-const readingTime = require("eleventy-plugin-reading-time");
-const path = require("path");
 const yaml = require("js-yaml");
-
-Settings.defaultLocale = "en-US";
+const filters = require("./_11ty/filters");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss.default);
-  eleventyConfig.addPlugin(readingTime);
-
   eleventyConfig.setDataDeepMerge(true);
-
-  eleventyConfig.addFilter("readableDate", (dateObj) => {
-    if (dateObj instanceof String) {
-      dateObj = new Date(dateObj);
-    }
-    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat(
-      "LLLL dd, yyyy"
-    );
-  });
-
-  eleventyConfig.addFilter("readableDateNoDay", (dateObj) => {
-    if (dateObj instanceof String) {
-      dateObj = new Date(dateObj);
-    }
-    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLLL, yyyy");
-  });
-
-  eleventyConfig.addFilter("toISOString", (dateObj) => {
-    if (dateObj instanceof String) {
-      dateObj = new Date(dateObj);
-    }
-    return dateObj.toISOString();
-  });
-
-  eleventyConfig.addFilter("getTime", (dateObj) => {
-    if (dateObj instanceof String) {
-      dateObj = new Date(dateObj);
-    }
-    return dateObj.getTime();
-  });
-
-  // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
-  eleventyConfig.addFilter("htmlDateString", (dateObj) => {
-    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy-LL-dd");
-  });
-
-  eleventyConfig.addFilter("slugDate", (dateObj) => {
-    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy/LL/dd");
-  });
+  for (const [name, filter] of Object.entries(filters)) {
+    eleventyConfig.addFilter(name, filter);
+  }
 
   // Get the first `n` elements of a collection.
   eleventyConfig.addFilter("head", (array, n) => {
@@ -75,22 +32,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("manifest.json");
   eleventyConfig.addPassthroughCopy(".well-known");
   eleventyConfig.addPassthroughCopy("cv.pdf");
-
-  // Browsersync Overrides
-  eleventyConfig.setBrowserSyncConfig({
-    callbacks: {
-      ready: function (err, browserSync) {
-        // browserSync.addMiddleware("*", (req, res) => {
-        //   const content_404 = fs.readFileSync('_site/404.html'));
-        //   res.writeHead(404, { "ContentType": "text/html; charset=UTF-8" })
-        //   res.write(content_404);
-        //   res.end();
-        // });
-      },
-    },
-    ui: false,
-    ghostMode: false,
-  });
 
   return {
     templateFormats: ["md", "njk", "html", "liquid"],

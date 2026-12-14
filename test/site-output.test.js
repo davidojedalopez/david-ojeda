@@ -6,11 +6,14 @@ const test = require("node:test");
 
 const projectRoot = path.resolve(__dirname, "..");
 
-test("the clean script does not rely on an undeclared transitive binary", () => {
+test("site scripts run without an external task runner", () => {
   const packageJson = JSON.parse(
     fs.readFileSync(path.join(projectRoot, "package.json"), "utf8")
   );
 
+  for (const script of ["dev", "build"]) {
+    assert.doesNotMatch(packageJson.scripts[script], /\b(npx|npm-run-all|run-s)\b/);
+  }
   assert.doesNotMatch(packageJson.scripts.clean, /\brimraf\b/);
   assert.match(packageJson.scripts.clean, /rmSync/);
 });

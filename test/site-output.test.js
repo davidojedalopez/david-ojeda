@@ -77,6 +77,17 @@ test("the production build includes the complete posts feed", () => {
   );
   assert.match(book, /No man ever steps in the same river twice/);
 
+  const booksDir = path.join(projectRoot, "books");
+  const index = fs.readFileSync(path.join(projectRoot, "_site/books/index.html"), "utf8");
+  for (const name of fs.readdirSync(booksDir).filter((name) => name.endsWith(".md"))) {
+    const slug = path.basename(name, ".md");
+    const source = fs.readFileSync(path.join(booksDir, name), "utf8");
+    assert.match(source, /^quotes:/m, `missing highlights: ${slug}`);
+    assert.ok(index.includes(`href="/${slug}/"`), `missing index link: ${slug}`);
+    const page = fs.readFileSync(path.join(projectRoot, "_site", slug, "index.html"), "utf8");
+    assert.match(page, /id="quote-1"/, `missing rendered quotes: ${slug}`);
+  }
+
   const feedPath = path.join(projectRoot, "_site", "feed.xml");
   assert.ok(fs.existsSync(feedPath), "expected _site/feed.xml to exist");
 

@@ -32,5 +32,8 @@ jobs:
       - name: Test production build
         run: npm test
 
+      - name: Test Readwise import
+        run: python3 -B -m unittest test/import_readwise_test.py
+
       - name: Audit dependencies
         run: npm audit --audit-level=high

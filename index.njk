@@ -13,7 +13,7 @@ title: David Ojeda
 <article>
   <h1>Latest thoughts</h1>
   <ul>
-    {% for post in collections.posts | reverse | head(5) %}
+    {% for post in (collections.posts | reverse).slice(0, 5) %}
       <li>
         <a href="{{ post.url | url }}">
           {{ post.data.title }}

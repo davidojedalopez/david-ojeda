@@ -1,49 +1,38 @@
-import os
-import yaml
-from datetime import datetime
 import argparse
+import json
+import re
+from datetime import date
+from pathlib import Path
 
-def parse_export_file(file_path):
-    with open(file_path, 'r', encoding='utf-8') as f:
-        lines = f.read().strip().split('\n\n')
 
-    # Remove the leading '#' and split the first line to get title and author
-    title_author = lines[0].lstrip('#').strip().split(' by ')
-    title = title_author[0].strip()
-    author = title_author[1].strip()
-    
-    # Get the quotes from the remaining lines
-    quotes = [quote.strip() for quote in lines[1:]]
-    
-    return title, author, quotes
+def import_book(source):
+    heading, *quotes = re.split(r"\n[ \t]*\n+", source.read_text(encoding="utf-8-sig").strip())
+    title, _, author = heading.lstrip("#").strip().rpartition(" by ")
+    title, author = title.strip(), author.strip()
+    slug = re.sub(r"[\W_]+", "-", title.lower()).strip("-")
+    if not slug or not author or not quotes:
+        raise ValueError("Expected '# Title by Author' followed by highlights")
 
-def create_md_file(title, author, read_at):
-    md_content = f"""---
-title: {title}
-author: {author}
-read_at: {read_at}
----
-"""
-    file_name = f"{title.replace(' ', '-').lower()}.md"
-    with open(file_name, 'w', encoding='utf-8') as f:
-        f.write(md_content)
+    # JSON-quoted strings are valid YAML scalars, even with colons or newlines.
+    lines = [
+        "---",
+        "title: " + json.dumps(title, ensure_ascii=False),
+        "author: " + json.dumps(author, ensure_ascii=False),
+        f"read_at: {date.today()}",
+        "quotes:",
+    ]
+    lines.extend("  - raw: " + json.dumps(q.strip(), ensure_ascii=False) for q in quotes)
+    output = Path(f"{slug}.md")
+    with output.open("x", encoding="utf-8") as book:
+        book.write("\n".join([*lines, "---", ""]))
+    return output
 
-def create_yml_file(title, quotes):
-    yml_content = {'quotes': [{'raw': quote} for quote in quotes]}
-    file_name = f"{title.replace(' ', '-').lower()}.11tydata.yml"
-    with open(file_name, 'w', encoding='utf-8') as f:
-        yaml.dump(yml_content, f, default_flow_style=False, allow_unicode=True)
 
-def main(export_file_path):
-    read_at = datetime.now().strftime('%Y-%m-%d')
-    title, author, quotes = parse_export_file(export_file_path)
-    create_md_file(title, author, read_at)
-    create_yml_file(title, quotes)
-    print(f"Files for '{title}' created successfully!")
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description="Generate .md and .11tydata.yml files from an exported markdown file.")
-    parser.add_argument('export_file_path', type=str, help='Path to the exported markdown file')
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Create one book in the current directory.")
+    parser.add_argument("export_file_path", type=Path)
     args = parser.parse_args()
-
-    main(args.export_file_path)
+    try:
+        print(f"Created {import_book(args.export_file_path)}")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))

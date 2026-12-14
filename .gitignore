@@ -1,5 +1,6 @@
 _site/
 node_modules/
+__pycache__/
 credentials.json
 .env
 token.json

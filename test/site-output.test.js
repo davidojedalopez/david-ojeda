@@ -38,6 +38,10 @@ test("the production build includes the complete posts feed", () => {
   const home = fs.readFileSync(path.join(projectRoot, "_site/index.html"), "utf8");
   assert.match(home, /rel="stylesheet" href="\/base.css"/);
 
+  assert.doesNotMatch(home, /href="\/now\/?"|apple-touch-startup-image/);
+  assert.ok(fs.existsSync(path.join(projectRoot, "_site/fonts/rubik-v14-latin-regular.woff2")));
+  assert.doesNotMatch(stylesheet, /\.woff["']/);
+
   for (const output of [
     "index.html",
     "about/index.html",
@@ -85,6 +89,9 @@ test("the production build includes the complete posts feed", () => {
     assert.match(source, /^quotes:/m, `missing highlights: ${slug}`);
     assert.ok(index.includes(`href="/${slug}/"`), `missing index link: ${slug}`);
     const page = fs.readFileSync(path.join(projectRoot, "_site", slug, "index.html"), "utf8");
+    assert.doesNotMatch(page, /<script\b/i);
+    assert.match(page, /href="#top"/);
+    assert.match(page, /id="top"/);
     assert.match(page, /id="quote-1"/, `missing rendered quotes: ${slug}`);
   }
 

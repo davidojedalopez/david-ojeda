@@ -10,7 +10,7 @@ colors:
 typography:
   display:
     fontFamily: "Puño y Letra, Rubik, sans-serif"
-    fontSize: "clamp(2.5rem, 14vw, 5rem)"
+    fontSize: "clamp(2rem, 16vw - .875rem, 5rem)"
     fontWeight: 400
     lineHeight: 1.32
   heading:
@@ -109,7 +109,7 @@ The palette is monochrome editorial text on a white canvas, with green reserved 
 
 ### Named Rules
 
-**Reader choice.** Set prose, navigation, lists, bylines and dates in handwriting by default. Keep the “Handwriting for headings only” checkbox label in Rubik so it is easy to read. Checking it restores the Rubik layout except for `.site-title` and `h1`–`h6` in `main`. CSS applies the choice even without scripts. A small inline script remembers the preference locally when storage is available.
+**Reader choice.** Set prose, navigation, lists, bylines and dates in handwriting by default. Place a green bookmark at the top right. Its white “Aa” previews the other font. Selecting typed text restores the Rubik layout except for `.site-title` and `h1`–`h6` in `main`. CSS applies the choice even without scripts. A small inline script remembers the preference locally when storage is available.
 
 The Puño y Letra webfont is proprietary (© 2026 David Ojeda, all rights reserved). It is not covered by the site code license. Do not redistribute or embed it elsewhere without permission.
 

@@ -33,31 +33,48 @@ header {
   line-height: 1.5;
 }
 
-.masthead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: 1.5rem;
-  max-width: 48rem;
-}
-.reading-choice {
+.masthead { padding-right: 3.125rem; }
+
+.bookmark {
   display: none;
-  align-items: center;
-  gap: .5rem;
-  min-height: 2.75rem;
-  font: .9rem/1.5 Rubik, sans-serif;
-  color: var(--body);
-  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  width: 2.875rem;
+  height: 4.375rem;
 }
-.reading-choice input {
+/* Keep the full ribbon clickable, including the cutout below the letters. */
+.bookmark input {
+  position: absolute;
+  inset: 0;
   margin: 0;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--accent);
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
-.reading-choice:hover { color: var(--accent); }
+.bookmark span {
+  display: block;
+  height: 100%;
+  padding-top: 1.0625rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81.43%, 0 100%);
+  background: var(--accent);
+  color: white;
+  font: 1.4rem/1 Rubik, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+.bookmark input:checked + span {
+  padding-top: .8125rem;
+  font: 1.7rem/1 var(--hand);
+}
+.bookmark:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .bookmark:hover span { background: var(--ink); }
+}
+@media (forced-colors: active) {
+  .bookmark span { forced-color-adjust: none; background: ButtonText; color: ButtonFace; }
+}
 
 header a {
   color: inherit;
@@ -73,7 +90,7 @@ header a {
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.site-title { font-size: clamp(2.5rem, 14vw, 5rem); }
+.site-title { font-size: clamp(2rem, 16vw - .875rem, 5rem); }
 
 a { text-decoration: none; }
 main a {
@@ -151,7 +168,7 @@ img {
 
 /* The previous Rubik layout doubles as a fallback for older browsers. */
 @supports selector(:has(*)) {
-  .reading-choice { display: inline-flex; }
+  .bookmark { display: block; }
   body:has(#headings-only:not(:checked)) header { font-family: var(--hand); }
   body:has(#headings-only:not(:checked)) main {
     font-family: var(--hand);
@@ -171,7 +188,7 @@ img {
 }
 
 @media print {
-  .reading-choice { display: none; }
+  .bookmark { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

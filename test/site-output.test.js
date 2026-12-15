@@ -54,7 +54,10 @@ test("the production build includes the complete posts feed", () => {
   for (const page of [home, post]) {
     assert.match(page, /<input type="checkbox" id="headings-only"[^>]*>/);
     assert.doesNotMatch(page, /id="headings-only"[^>]*checked/);
-    assert.match(page, /Handwriting for headings only/);
+    assert.match(page, /<label class="bookmark"/);
+    assert.match(page, /id="headings-only"[^>]*aria-label="Use typed body text"/);
+    assert.match(page, /<span aria-hidden="true">Aa<\/span>/);
+    assert.doesNotMatch(page, /Handwriting for headings only/);
   }
 
   for (const output of [

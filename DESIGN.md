@@ -9,15 +9,15 @@ colors:
   body: "oklch(37.3% 0.034 259.733)"
 typography:
   display:
-    fontFamily: "Rubik, sans-serif"
-    fontSize: "3.75rem"
-    fontWeight: 800
-    lineHeight: 1
+    fontFamily: "Puño y Letra, Rubik, sans-serif"
+    fontSize: "clamp(2.5rem, 14vw, 5rem)"
+    fontWeight: 400
+    lineHeight: 1.32
   heading:
-    fontFamily: "Rubik, sans-serif"
-    fontSize: "3.5rem"
-    fontWeight: 800
-    lineHeight: 1
+    fontFamily: "Puño y Letra, Rubik, sans-serif"
+    fontSize: "clamp(2rem, 9vw, 3.5rem)"
+    fontWeight: 400
+    lineHeight: 1.32
   body:
     fontFamily: "Rubik, sans-serif"
     fontSize: "1.25rem"
@@ -64,7 +64,7 @@ The tone is informal but deliberate. Generous vertical space gives each thought 
 
 - Reading comes before decoration.
 - One green accent carries every interactive cue.
-- Large Rubik headings establish confidence without formality.
+- David’s handwriting marks the site name and headings.
 - Flat, borderless surfaces keep the site lightweight.
 - Wavy underlines add a small, consistent note of playfulness.
 
@@ -90,20 +90,23 @@ The palette is monochrome editorial text on a white canvas, with green reserved 
 
 ## Typography
 
-**Display Font:** Rubik with a generic sans-serif fallback  
+**Display Font:** Puño y Letra Regular, with Rubik and sans-serif fallbacks
+
 **Body Font:** Rubik with a generic sans-serif fallback
 
-**Character:** Rubik makes the site friendly and contemporary without losing readability. Weight and scale—not multiple typefaces—create hierarchy.
+**Character:** Use David’s handwriting to introduce each section. Use Rubik for reading.
 
 ### Hierarchy
 
-- **Display:** Extra-bold and tightly set. Use for the site name only.
-- **Heading:** Extra-bold and tightly set. Use for primary page and section headings.
+- **Display:** Use the largest handwritten size for the site name only.
+- **Heading:** Use regular weight and balanced wrapping for page and section headings.
 - **Body:** Regular weight with an open line height. Use for prose, lists, metadata, and navigation links.
 
 ### Named Rules
 
-**The Single Voice Rule.** Use Rubik throughout. Create contrast with scale, weight, and whitespace rather than a second font family.
+**Handwriting is for display only.** Limit it to `.site-title` and `h1`–`h6` in `main`. Book lists, bylines, navigation, dates and article text remain in Rubik.
+
+The Puño y Letra display webfont is proprietary (© 2026 David Ojeda, all rights reserved). It is not covered by the site code license. Do not redistribute or embed it elsewhere without permission.
 
 **The Reading Measure Rule.** Keep long-form content within the existing prose measure; do not stretch copy across the viewport.
 
@@ -127,7 +130,7 @@ The current interface is borderless and square. Links and text do not sit inside
 
 ### Brand Link
 
-The site name is the visual anchor: extra-bold Rubik at display scale in Headline Ink. It has no underline at rest. On hover, show the same thin green wavy underline used by the rest of the site. Keep the browser's native keyboard focus indicator.
+The site name is the visual anchor: Puño y Letra Regular at display scale in Headline Ink. It has no underline at rest. On hover, show the same thin green wavy underline used by the rest of the site. Keep the browser's native keyboard focus indicator.
 
 ### Content Links
 
@@ -151,4 +154,4 @@ Navigation is textual and contextual. Keep labels short, place them in the norma
 - **Don't** add generic cards, pills, gradients, glass effects, or decorative shadows.
 - **Don't** use green as a large background fill; it is an interaction accent.
 - **Don't** center long-form content or expand it beyond a comfortable reading measure.
-- **Don't** add a second font or accent color without revisiting this design system.
+- **Don't** add another font or accent color without revisiting this design system.

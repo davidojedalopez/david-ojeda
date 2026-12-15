@@ -42,6 +42,15 @@ test("the production build includes the complete posts feed", () => {
   assert.ok(fs.existsSync(path.join(projectRoot, "_site/fonts/rubik-v14-latin-regular.woff2")));
   assert.doesNotMatch(stylesheet, /\.woff["']/);
 
+  const displayFont = "puno-y-letra-display.woff2";
+  const fonts = path.join(projectRoot, "_site/fonts");
+  assert.deepEqual(fs.readdirSync(fonts).sort(), [displayFont, "rubik-v14-latin-regular.woff2"]);
+  assert.equal(fs.readFileSync(path.join(fonts, displayFont)).toString("ascii", 0, 4), "wOF2");
+  assert.ok(stylesheet.includes(`/fonts/${displayFont}`));
+  assert.ok(home.includes(`rel="preload" href="/fonts/${displayFont}"`));
+  const post = fs.readFileSync(path.join(projectRoot, "_site/enough/index.html"), "utf8");
+  assert.doesNotMatch(post, /read-handwriting|<script\b/i);
+
   for (const output of [
     "index.html",
     "about/index.html",

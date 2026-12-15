@@ -4,6 +4,13 @@
   src: url("/fonts/rubik-v14-latin-regular.woff2") format("woff2");
 }
 
+/* Puño y Letra © 2026 David Ojeda. Proprietary display subset. */
+@font-face {
+  font-family: "Puño y Letra";
+  font-display: swap;
+  src: url("/fonts/puno-y-letra-display.woff2") format("woff2");
+}
+
 :root {
   --accent: oklch(50.8% .118 165.612);
   --ink: oklch(21% .034 264.665);
@@ -32,11 +39,14 @@ header a {
   text-underline-offset: .25rem;
 }
 
-.site-title {
-  font-size: 3.75rem;
-  font-weight: 800;
-  line-height: 1;
+.site-title, main :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "Puño y Letra", Rubik, sans-serif;
+  font-weight: 400;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
+.site-title { font-size: clamp(2.5rem, 14vw, 5rem); }
 
 a { text-decoration: none; }
 main a {
@@ -64,28 +74,10 @@ main {
 h1, h2, h3, h4, strong { color: var(--ink); }
 strong { font-weight: 600; }
 a strong { color: inherit; }
-h1 {
-  margin-block: 0 .888889em;
-  font-size: 2.25em;
-  font-weight: 800;
-  line-height: 1.11111;
-}
-h2 {
-  margin-block: 2em 1em;
-  font-size: 1.5em;
-  line-height: 1.33333;
-}
-h3 {
-  margin-block: 1.6em .6em;
-  font-size: 1.25em;
-  font-weight: 600;
-  line-height: 1.6;
-}
-h4 {
-  margin-block: 1.5em .5em;
-  font-weight: 600;
-  line-height: 1.5;
-}
+h1 { margin-block: 0 .55em; font-size: clamp(2rem, 9vw, 3.5rem); }
+h2 { margin-block: 1.25em .55em; font-size: clamp(1.75rem, 7.5vw, 2.75rem); }
+h3 { margin-block: 1.6em .6em; font-size: clamp(1.6rem, 6vw, 2.25rem); }
+h4, h5, h6 { margin-block: 1.5em .5em; font-size: 1.5rem; }
 
 p, ul, ol { margin-block: var(--paragraph); }
 ul, ol { padding-inline-start: var(--indent); }
@@ -120,7 +112,8 @@ img {
   align-items: baseline;
 }
 .byline { font-size: .875rem; line-height: calc(1.25 / .875); }
-.post-meta { font-size: .9rem; margin-top: -2.3rem; }
+.post-meta { font-size: .9rem; }
+.book p { overflow-wrap: anywhere; }
 .permalink { color: color-mix(in oklab, var(--accent) 50%, transparent); }
 .note, .note a { color: color-mix(in oklab, var(--accent) 90%, transparent); }
 .back-to-top {
@@ -143,8 +136,4 @@ img {
     --nested-gap: .8em;
   }
   .book-list > ul:only-child { margin-block: var(--paragraph); }
-  h1 { margin-bottom: .857143em; font-size: 2.8em; line-height: 1; }
-  h2 { margin-block: 1.55556em .888889em; font-size: 1.8em; line-height: 1.11111; }
-  h3 { margin-bottom: .666667em; font-size: 1.5em; line-height: 1.33333; }
-  h4 { margin-block: 1.8em .6em; line-height: 1.6; }
 }

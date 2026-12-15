@@ -33,6 +33,8 @@ test("the production build includes the complete posts feed", () => {
     "utf8"
   );
   assert.match(stylesheet, /@font-face/);
+  // Some browsers support :has() but cannot parse nested CSS rules.
+  assert.match(stylesheet, /body:has\(#headings-only:not\(:checked\)\) main\s*\{[^}]*font-family: var\(--hand\)/);
   assert.match(stylesheet, /@media/);
   assert.equal(stylesheet, fs.readFileSync(path.join(projectRoot, "styles/base.css"), "utf8"));
   const home = fs.readFileSync(path.join(projectRoot, "_site/index.html"), "utf8");
@@ -42,14 +44,18 @@ test("the production build includes the complete posts feed", () => {
   assert.ok(fs.existsSync(path.join(projectRoot, "_site/fonts/rubik-v14-latin-regular.woff2")));
   assert.doesNotMatch(stylesheet, /\.woff["']/);
 
-  const displayFont = "puno-y-letra-display.woff2";
+  const siteFont = "puno-y-letra-site.woff2";
   const fonts = path.join(projectRoot, "_site/fonts");
-  assert.deepEqual(fs.readdirSync(fonts).sort(), [displayFont, "rubik-v14-latin-regular.woff2"]);
-  assert.equal(fs.readFileSync(path.join(fonts, displayFont)).toString("ascii", 0, 4), "wOF2");
-  assert.ok(stylesheet.includes(`/fonts/${displayFont}`));
-  assert.ok(home.includes(`rel="preload" href="/fonts/${displayFont}"`));
+  assert.deepEqual(fs.readdirSync(fonts).sort(), [siteFont, "rubik-v14-latin-regular.woff2"]);
+  assert.equal(fs.readFileSync(path.join(fonts, siteFont)).toString("ascii", 0, 4), "wOF2");
+  assert.ok(stylesheet.includes(`/fonts/${siteFont}`));
+  assert.ok(home.includes(`rel="preload" href="/fonts/${siteFont}"`));
   const post = fs.readFileSync(path.join(projectRoot, "_site/enough/index.html"), "utf8");
-  assert.doesNotMatch(post, /read-handwriting|<script\b/i);
+  for (const page of [home, post]) {
+    assert.match(page, /<input type="checkbox" id="headings-only"[^>]*>/);
+    assert.doesNotMatch(page, /id="headings-only"[^>]*checked/);
+    assert.match(page, /Handwriting for headings only/);
+  }
 
   for (const output of [
     "index.html",
@@ -98,7 +104,7 @@ test("the production build includes the complete posts feed", () => {
     assert.match(source, /^quotes:/m, `missing highlights: ${slug}`);
     assert.ok(index.includes(`href="/${slug}/"`), `missing index link: ${slug}`);
     const page = fs.readFileSync(path.join(projectRoot, "_site", slug, "index.html"), "utf8");
-    assert.doesNotMatch(page, /<script\b/i);
+    assert.match(page, /id="headings-only"/);
     assert.match(page, /href="#top"/);
     assert.match(page, /id="top"/);
     assert.match(page, /id="quote-1"/, `missing rendered quotes: ${slug}`);

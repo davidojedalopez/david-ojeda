@@ -39,13 +39,36 @@
     <link rel="alternate" href="{{ metadata.feed.path | url }}" type="application/atom+xml"
         title="{{ metadata.title }}">
 
-    <link rel="preload" href="/fonts/puno-y-letra-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/puno-y-letra-site.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/base.css" />
 </head>
 
 <body>
     <header>
-        <a href="/" class="site-title">David Ojeda</a>
+        <div class="masthead">
+            <a href="/" class="site-title">David Ojeda</a>
+            <label class="reading-choice">
+                <input type="checkbox" id="headings-only" autocomplete="off">
+                Handwriting for headings only
+            </label>
+        </div>
+        <script>
+          // CSS handles switching. Storage just carries the choice between pages.
+          (() => {
+            const choice = document.getElementById("headings-only");
+            const key = "headings-only";
+            function restore() {
+              try { choice.checked = localStorage.getItem(key) === "true"; } catch {}
+            }
+            restore();
+            choice.addEventListener("change", () => {
+              try { localStorage.setItem(key, String(choice.checked)); } catch {}
+            });
+            window.addEventListener("pageshow", event => {
+              if (event.persisted) restore();
+            });
+          })();
+        </script>
         {% if page.filePathStem.startsWith('/posts') and page.filePathStem != '/posts/' %}
             <a href="/archive">All posts</a>
         {% endif %}

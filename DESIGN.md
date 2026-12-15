@@ -19,6 +19,11 @@ typography:
     fontWeight: 400
     lineHeight: 1.32
   body:
+    fontFamily: "Puño y Letra, Rubik, sans-serif"
+    fontSize: "clamp(1.375rem, 3vw, 1.625rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+  readingAlternative:
     fontFamily: "Rubik, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 400
@@ -64,7 +69,7 @@ The tone is informal but deliberate. Generous vertical space gives each thought 
 
 - Reading comes before decoration.
 - One green accent carries every interactive cue.
-- David’s handwriting marks the site name and headings.
+- David’s handwriting is the default throughout the site.
 - Flat, borderless surfaces keep the site lightweight.
 - Wavy underlines add a small, consistent note of playfulness.
 
@@ -92,9 +97,9 @@ The palette is monochrome editorial text on a white canvas, with green reserved 
 
 **Display Font:** Puño y Letra Regular, with Rubik and sans-serif fallbacks
 
-**Body Font:** Rubik with a generic sans-serif fallback
+**Body Font:** Puño y Letra Regular by default. Rubik is the reading alternative and fallback.
 
-**Character:** Use David’s handwriting to introduce each section. Use Rubik for reading.
+**Character:** Keep David’s name and headings handwritten in both modes.
 
 ### Hierarchy
 
@@ -104,9 +109,9 @@ The palette is monochrome editorial text on a white canvas, with green reserved 
 
 ### Named Rules
 
-**Handwriting is for display only.** Limit it to `.site-title` and `h1`–`h6` in `main`. Book lists, bylines, navigation, dates and article text remain in Rubik.
+**Reader choice.** Set prose, navigation, lists, bylines and dates in handwriting by default. Keep the “Handwriting for headings only” checkbox label in Rubik so it is easy to read. Checking it restores the Rubik layout except for `.site-title` and `h1`–`h6` in `main`. CSS applies the choice even without scripts. A small inline script remembers the preference locally when storage is available.
 
-The Puño y Letra display webfont is proprietary (© 2026 David Ojeda, all rights reserved). It is not covered by the site code license. Do not redistribute or embed it elsewhere without permission.
+The Puño y Letra webfont is proprietary (© 2026 David Ojeda, all rights reserved). It is not covered by the site code license. Do not redistribute or embed it elsewhere without permission.
 
 **The Reading Measure Rule.** Keep long-form content within the existing prose measure; do not stretch copy across the viewport.
 

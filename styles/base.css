@@ -103,6 +103,16 @@ main a {
   main a:hover { text-decoration: underline wavy 1px; }
 }
 
+/* Keep the native underline until the pointer-driven stroke takes over. */
+a.drawing:hover { text-decoration: none; }
+.long-swell {
+  position: absolute;
+  pointer-events: none;
+}
+@media print {
+  .long-swell { display: none; }
+}
+
 /* Reading column and vertical rhythm */
 main {
   max-width: 65ch;

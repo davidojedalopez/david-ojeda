@@ -51,7 +51,12 @@ test("the production build includes the complete posts feed", () => {
   assert.ok(stylesheet.includes(`/fonts/${siteFont}`));
   assert.ok(home.includes(`rel="preload" href="/fonts/${siteFont}"`));
   const post = fs.readFileSync(path.join(projectRoot, "_site/enough/index.html"), "utf8");
+  assert.equal(
+    fs.readFileSync(path.join(projectRoot, "_site/long-swell.js"), "utf8"),
+    fs.readFileSync(path.join(projectRoot, "long-swell.js"), "utf8")
+  );
   for (const page of [home, post]) {
+    assert.match(page, /<script defer src="\/long-swell\.js"><\/script>/);
     assert.match(page, /<input type="checkbox" id="headings-only"[^>]*>/);
     assert.doesNotMatch(page, /id="headings-only"[^>]*checked/);
     assert.match(page, /<label class="bookmark"/);

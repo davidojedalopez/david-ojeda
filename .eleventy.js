@@ -7,7 +7,7 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addFilter(name, filter);
   }
 
-  for (const asset of ["img", "fonts", "robots.txt", "humans.txt", "cv.pdf"]) {
+  for (const asset of ["img", "fonts", "long-swell.js", "robots.txt", "humans.txt", "cv.pdf"]) {
     eleventyConfig.addPassthroughCopy(asset);
   }
   eleventyConfig.addPassthroughCopy({ "styles/base.css": "base.css" });

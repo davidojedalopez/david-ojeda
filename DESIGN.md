@@ -139,7 +139,7 @@ The site name is the visual anchor: Puño y Letra Regular at display scale in He
 
 ### Content Links
 
-Content links use Notebook Green and no underline at rest. On hover, reveal a thin wavy underline with a clear offset. Preserve the text color so the state change does not cause visual noise, and keep the browser's native keyboard focus indicator.
+Content links use Notebook Green and no underline at rest. On hover, draw Long swell, a thin green underline with broad, uneven curves. Spread from the pointer entry point in both directions over 340 ms. Erase outward from the exit point over 260 ms. Continue across line breaks without stretching the wave. Show the final state immediately for reduced motion. Keep a static CSS underline if scripts are unavailable. Preserve the text color so the state change does not cause visual noise, and keep the browser's native keyboard focus indicator.
 
 ### Navigation
 
